@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Conference Activity Tracker</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+.container {
+    width: 50%;
+    margin: auto;
+}
+
+.task {
+    text-align: left;
+    padding: 10px;
+}
+
+.progress {
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Conference Activity Tracker</h2>
+
+<div class="container">
+
+<div class="task">
+<input type="checkbox" onclick="updateProgress()"> Registration Completed
+</div>
+
+<div class="task">
+<input type="checkbox" onclick="updateProgress()"> Attended Keynote Session
+</div>
+
+<div class="task">
+<input type="checkbox" onclick="updateProgress()"> Workshop Participation
+</div>
+
+<div class="task">
+<input type="checkbox" onclick="updateProgress()"> Feedback Submitted
+</div>
+
+<div class="progress">
+Progress: <span id="progress">0%</span>
+</div>
+
+</div>
+
+<script>
+function updateProgress() {
+    let checkboxes = document.querySelectorAll("input[type='checkbox']");
+    let total = checkboxes.length;
+    let completed = 0;
+
+    checkboxes.forEach(cb => {
+        if (cb.checked) completed++;
+    });
+
+    let percent = (completed / total) * 100;
+    document.getElementById("progress").innerText = percent + "%";
+}
+</script>
+
+</body>
+</html>
